@@ -1,0 +1,127 @@
+export default {
+  // App name
+  appName: 'ఆరోగ్య కనెక్ట్',
+  appNameEnglish: 'Aarogya Connect',
+
+  // Home
+  heroTitle: 'గ్రామీణ ఆరోగ్య సహాయకుడు',
+  heroSubtitle: 'తెలుగులో AI ఆధారిత లక్షణ పరీక్ష - గ్రామీణ ఆంధ్రప్రదేశ్ కోసం',
+  heroDescription: 'మీ ఆరోగ్య లక్షణాలను అర్థం చేసుకోవడానికి మరియు సరైన వైద్య మార్గదర్శకత్వం పొందడానికి సహాయం',
+  checkSymptoms: 'లక్షణాలు తనిఖీ చేయండి',
+  healthcareFacilities: 'ఆరోగ్య కేంద్రాలు',
+  privacy: 'గోప్యతా విధానం',
+  about: 'మా గురించి',
+  selectLanguage: 'భాష ఎంచుకోండి',
+  safetyNotice: 'ఈ సేవ వైద్య నిర్ధారణ కాదు. అత్యవసర పరిస్థితుల్లో వెంటనే వైద్య సహాయం పొందండి.',
+  internetUnavailable: 'ఇంటర్నెట్ కనెక్షన్ అందుబాటులో లేదు. కనెక్షన్ తిరిగి వచ్చేవరకు కొన్ని AI మరియు సదుపాయాల ఫీచర్లు పని చేయకపోవచ్చు.',
+  demoMode: 'డెమో మోడ్',
+  demoActive: 'డెమో మోడ్ యాక్టివ్ - నమూనా డేటా ఉపయోగించబడుతోంది',
+
+  // Registration / Login
+  register: 'నమోదు చేయండి',
+  login: 'లాగిన్',
+  logout: 'లాగౌట్',
+  startNow: 'ఇప్పుడే ప్రారంభించండి',
+  name: 'పేరు',
+  email: 'ఇమెయిల్',
+  phone: 'ఫోన్ నంబర్',
+  age: 'వయస్సు',
+  gender: 'లింగం',
+  password: 'పాస్‌వర్డ్',
+  confirmPassword: 'పాస్‌వర్డ్ నిర్ధారించండి',
+  language: 'భాష',
+  male: 'పురుషుడు',
+  female: 'స్త్రీ',
+  other: 'ఇతర',
+
+  // Navigation
+  dashboard: 'డాష్‌బోర్డ్',
+  chat: 'చాట్',
+  history: 'చరిత్ర',
+  profile: 'ప్రొఫైల్',
+
+  // Chat
+  healthAssistant: 'ఆరోగ్య సహాయకుడు',
+  describeSymptoms: 'మీ లక్షణాలను వివరించండి',
+  typeSymptoms: 'మీ లక్షణాలను టైప్ చేయండి...',
+  send: 'పంపండి',
+  quickSymptoms: 'త్వరిత లక్షణాలు',
+  greeting: 'నమస్కారం! నేను మీ ఆరోగ్య సహాయకుడు.',
+  howCanIHelp: 'నేను మీకు ఎలా సహాయం చేయగలను?',
+  pleaseDescribe: 'దయచేసి మీ లక్షణాలను వివరించండి లేదా దిగువ త్వరిత బటన్లను ఉపయోగించండి.',
+  failedResponse: 'సమాధానం పొందలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.',
+  typing: 'టైప్ చేస్తోంది...',
+  tryDemoScenarios: 'డెమో సందర్భాలను ప్రయత్నించండి',
+  demoFeverHeadache: 'జ్వరం మరియు తలనొప్పి',
+  demoCoughFever: 'దగ్గు మరియు జ్వరం',
+  demoEmergency: 'అత్యవసర లక్షణాలు',
+  demoMild: 'తేలికపాటి లక్షణాలు',
+
+  // Assessment
+  assessment: 'లక్షణ అంచనా',
+  urgencyLevel: 'అత్యవసర స్థాయి',
+  recommendedAction: 'సిఫార్సు చేసిన చర్య',
+  redFlags: 'అత్యవసర సూచనలు',
+  healthcareRecommendation: 'ఆరోగ్య సిఫార్సు',
+  low: 'తక్కువ',
+  moderate: 'మధ్యస్థం',
+  urgent: 'అత్యవసరం',
+  emergency: 'అత్యవసరం',
+  symptomSummary: 'లక్షణ సారాంశం',
+  guidance: 'మార్గదర్శకం',
+  seeFacilities: 'ఆరోగ్య కేంద్రాలను చూడండి',
+  emergencyMessage: 'ఇది అత్యవసర పరిస్థితి కావచ్చు. వెంటనే అత్యవసర వైద్య సహాయం పొందండి.',
+  getEmergencyHelp: 'వెంటనే అత్యవసర వైద్య సహాయం పొందండి',
+
+  // Facilities
+  findFacilities: 'ఆరోగ్య కేంద్రాలను కనుగొనండి',
+  facilityTypes: 'కేంద్ర రకాలు',
+  allTypes: 'అన్ని రకాలు',
+  subCentre: 'ఉప కేంద్రం',
+  phc: 'ప్రాథమిక ఆరోగ్య కేంద్రం',
+  chc: 'సమగ్ర ఆరోగ్య కేంద్రం',
+  districtHospital: 'జిల్లా ఆసుపత్రి',
+  otherFacility: 'ఇతర కేంద్రం',
+  sampleData: 'నమూనా డేటా',
+  address: 'చిరునామా',
+  phone: 'ఫోన్',
+  hours: 'పని గంటలు',
+  services: 'సేవలు',
+  emergencyAvailable: 'అత్యవసరం అందుబాటులో ఉంది',
+  noFacilitiesFound: 'కేంద్రాలు కనుగొనబడలేదు',
+  sampleDataNote: 'ఇది నమూనా/డెమో డేటా. ఖచ్చితమైన ధృవీకరించబడిన డేటా కోసం ప్రభుత్వ మూలాలను సంప్రదించండి.',
+
+  // Referral
+  referral: 'రెఫరల్',
+  referralRecommendation: 'రెఫరల్ సిఫార్సు',
+  monitorSymptoms: 'మీ లక్షణాలను గమనించండి. కొనసాగితే వైద్య సలహా పొందండి.',
+  consultSoon: 'వెంటనే వైద్యుడిని సంప్రదించండి.',
+  seekPromptly: 'వెంటనే వైద్య సహాయం పొందండి.',
+  seekEmergency: 'వెంటనే అత్యవసర వైద్య సహాయం పొందండి.',
+
+  // Common
+  disclaimer: 'గమనిక',
+  back: 'వెనుకకు',
+  cancel: 'రద్దు చేయండి',
+  save: 'సేవ్ చేయండి',
+  loading: 'లోడ్ అవుతోంది...',
+  error: 'లోపం',
+  success: 'విజయం',
+  continue: 'కొనసాగించండి',
+  retry: 'మళ్లీ ప్రయత్నించండి',
+
+  // Privacy
+  privacyTitle: 'గోప్యతా విధానం',
+  privacyIntro: 'మీ గోప్యత మాకు ముఖ్యం. మేము ఏ సమాచారం సేకరిస్తామో, ఎందుకు సేకరిస్తామో ఇక్కడ వివరించాము.',
+  whatWeCollect: 'మేము ఏమి సేకరిస్తాము',
+  whyWeCollect: 'ఎందుకు సేకరిస్తాము',
+  preliminaryGuidance: 'ఈ సాధనం ప్రాథమిక మార్గదర్శకత్వం మాత్రమే అందిస్తుంది. ఇది వైద్యుని స్థానంలో పనిచేయదు.',
+  emergencyProfessionalCare: 'అత్యవసర లక్షణాలకు ప్రొఫెషనల్ వైద్య సంరక్షణ అవసరం.',
+
+  // About
+  aboutTitle: 'ఆరోగ్య కనెక్ట్ గురించి',
+  aboutDescription: 'ఆరోగ్య కనెక్ట్ అనేది గ్రామీణ ఆంధ్రప్రదేశ్ కోసం రూపొందించబడిన తెలుగు-ప్రథమ AI ఆరోగ్య సహాయకుడు.',
+  teamName: 'ఆరోగ్య ఇన్నోవేటర్స్',
+  problemStatement: 'సమస్య: గ్రామీణ ప్రాంతాలలో ఆరోగ్య సేవలకు ప్రాప్యత పరిమితం. స్థానిక భాషలో తెలివైన సహాయం అవసరం.',
+  ourSolution: 'మా పరిష్కారం: తెలుగులో AI ఆధారిత లక్షణ పరీక్ష, ఇది మార్గదర్శకత్వం మరియు ఆరోగ్య కేంద్ర రెఫరల్స్ అందిస్తుంది.'
+};

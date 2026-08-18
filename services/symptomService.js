@@ -20,14 +20,14 @@ const symptomService = {
 
         if (triageLevel === "MODERATE") {
             return {
-                text: `మీరు చెప్పిన ${symptoms.join(", ")} లక్షణాలు ఉన్నాయి. దయచేసి 2-3 రోజుల పాటు గమనించండి. స్థిరంగా బాగు కాకపోతే సమీప PHC లోకి వెళ్లి వైద్య సలహా పొందండి. అధికారిక వైద్య సలహ కోసం కేవలం ఇది సాధారణ మార్గదర్శకం.`,
+                text: `మీరు చెప్పిన ${symptoms.join(", ")} లక్షణాలు ఉన్నాయి. దయచేసి 2-3 రోజుల పాటు గమనించండి. లక్షణాలు కొనసాగితే లేదా తీవ్రమైతే సమీప ప్రాథమిక ఆరోగ్య కేంద్రం (PHC) లోకి వెళ్లి వైద్య సలహా పొందండి. ఇది సాధారణ మార్గదర్శకం మాత్రమే.`,
                 recommendation: "monitor_phc",
                 triageLevel: "MODERATE"
             };
         }
 
         return {
-            text: "మీ లక్షణాలు సాధారణంగా ఉండవచ్చు. ఇంకా గమనించండి, పుడమి పుడుగు లేదా మరింత లక్షణాలు ఉంటే PHC లోకి వెళ్లండి. ఇది వైద్య నిర్ధారణ కాదు.",
+            text: "మీ లక్షణాలు సాధారణంగా ఉండవచ్చు. దయచేసి మీ పరిస్థితిని గమనించండి. లక్షణాలు కొనసాగితే లేదా తీవ్రమైతే సమీప PHC లోకి వెళ్లండి. ఇది వైద్య నిర్ధారణ కాదు.",
             recommendation: "home_monitor",
             triageLevel: "LOW"
         };
@@ -129,7 +129,7 @@ const symptomService = {
         if (lowerMessage.includes("దగ్గు") || lowerMessage.includes("cough")) {
             questions.push(
                 language === "Telugu"
-                    ? "దగ్గుకు ఫleground ఉందా?"
+                    ? "దగ్గుతో కఫం వస్తుందా?"
                     : "Do you have phlegm with the cough?"
             );
             questions.push(

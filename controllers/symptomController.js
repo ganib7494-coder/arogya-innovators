@@ -1,5 +1,6 @@
 const SymptomAssessment = require("../models/SymptomAssessment");
 const symptomService = require("../services/symptomService");
+const triageService = require("../services/triageService");
 
 const symptomController = {
     assess: async (req, res) => {

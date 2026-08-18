@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Member, ChatSession, SymptomAssessment, Referral } from 'mongoose';
 import { useProtectedRoute } from '../hooks';
 
 const Admin = () => {

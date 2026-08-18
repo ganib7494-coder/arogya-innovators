@@ -1,32 +1,42 @@
 const triageService = {
     emergencyKeywords: {
         telugu: [
+            "ఛాతీ నొప్పి",
             "ఛాతి నొప్పి",
-            "శ్వాస తీసుకోవడం కష్టం",
-            "అసleepiness",
-            "స్థిరత్వం లేకుండా",
-            "కొవ్వొత్తి",
-            "రక్తస్రావం",
-            "పక్కకు విరిచి",
-            "అలసట",
-            "సమతల్యం",
-            "జ్వరం పెద్దదిగా",
-            "అన్యాస్థితి",
-            "సమయం",
-            "అస్థిరత్వం",
+            "శ్వాస తీసుకోవడంలో ఇబ్బంది",
+            "శ్వాస ఆడకపోవడం",
+            "ఊపిరి ఆడకపోవడం",
+            "స్పృహ కోల్పోవడం",
+            "స్పృహ తప్పడం",
+            "మూర్ఛ",
+            "తీవ్ర రక్తస్రావం",
+            "ఎక్కువ రక్తం",
+            "పక్షవాతం",
+            "అవయవాలు పనిచేయకపోవడం",
+            "తీవ్ర అలెర్జీ",
+            "నీలి పెదవులు",
             "ఆత్మహత్య",
-            "తోక లోపాత",
-            "నాడీ లోపాత",
-            "విరేచనాలు",
-            "అతి నెమ్మదిగా",
-            "అసలు చెవ్వి కాకపోవడం",
-            "విషపు ప్రతిచర్య",
-            "నీలి రంగు పెదవులు",
-            "గ states",
-            "బలహీనత",
-            "అప్పుడు వెళ్ళాలి",
+            "స్ట్రోక్",
+            "గుండెపోటు",
+            "గుండె ఆగిపోవడం",
+            "ఊపిరి ఆగిపోవడం",
+            "ఉక్కిరిబిక్కిరి",
+            "తీవ్ర నిర్జలీకరణ",
+            "గర్భ అత్యవసరం",
+            "భారీ రక్తస్రావం",
+            "ఎముక విరగడం",
+            "తీవ్ర తల గాయం",
+            "విషం తాగడం",
             "అత్యవసరం",
-            "ఆసుపత్రి"
+            "అంబులెన్స్",
+            "తీవ్రమైన నొప్పి",
+            "తీవ్రమైన ఛాతీ నొప్పి",
+            "తీవ్రమైన తలనొప్పి",
+            "మాట్లాడలేకపోవడం",
+            "నడవలేకపోవడం",
+            "తీవ్ర బలహీనత",
+            "ముఖం వంకర",
+            "ఒక వైపు బలహీనత"
         ],
         english: [
             "chest pain",
@@ -35,6 +45,7 @@ const triageService = {
             "unconscious",
             "unconsciousness",
             "severe bleeding",
+            "heavy bleeding",
             "seizure",
             "paralysis",
             "sudden weakness",
@@ -45,17 +56,26 @@ const triageService = {
             "stroke",
             "heart attack",
             "can't breathe",
+            "cannot breathe",
             "not breathing",
             "choking",
             "severe dehydration",
             "pregnancy emergency",
-            "heavy bleeding",
             "broken bone",
             "severe head injury",
             "overdose",
             "poisoning",
             "emergency",
-            "ambulance"
+            "ambulance",
+            "severe pain",
+            "severe chest pain",
+            "severe headache",
+            "can't speak",
+            "cannot speak",
+            "can't walk",
+            "cannot walk",
+            "face drooping",
+            "one side weakness"
         ]
     },
 
@@ -67,10 +87,19 @@ const triageService = {
             "కడుపు నొప్పి",
             "వాంతులు",
             "విరేచనాలు",
-            "వాడు పెరుగుతోంది",
-            "జల చర్యలు",
-            "విసర్జన సమస్య",
-            "జల విసర్జన"
+            "శరీర నొప్పి",
+            "గొంతు నొప్పి",
+            "జలుబు",
+            "ఫ్లూ",
+            "దద్దుర్లు",
+            "కీళ్ల నొప్పి",
+            "అలసట",
+            "తలతిరగడం",
+            "వణుకు",
+            "చలి",
+            "ముక్కు కారడం",
+            "ఆకలి లేకపోవడం",
+            "నీరసం"
         ],
         english: [
             "fever",
@@ -83,11 +112,15 @@ const triageService = {
             "sore throat",
             "cold",
             "flu",
-            "mild chest pain",
             "rash",
             "joint pain",
             "fatigue",
-            "dizziness"
+            "dizziness",
+            "chills",
+            "runny nose",
+            "loss of appetite",
+            "weakness",
+            "nausea"
         ]
     },
 
@@ -143,7 +176,7 @@ const triageService = {
         const moderateSymptoms = this.detectModerateSymptoms(message);
 
         if (moderateSymptoms.length > 0) {
-            const isSevere = severity && ["severe", "high", "పెద్దదిగా", "అధికంగా"].includes(severity.toLowerCase());
+            const isSevere = severity && ["severe", "high", "తీవ్రమైన", "అధికంగా"].includes(severity.toLowerCase());
             const isLongDuration = duration && ["week", "weeks", "నెల", "నెలలు", "మొదలైన", "ముందుకు"].some(d => duration.toLowerCase().includes(d));
             const isElderly = age > 65;
             const isChild = age < 5;

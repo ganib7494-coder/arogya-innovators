@@ -1,0 +1,127 @@
+export default {
+  // App name
+  appName: 'Aarogya Connect',
+  appNameEnglish: 'Aarogya Connect',
+
+  // Home
+  heroTitle: 'Rural Health Assistant',
+  heroSubtitle: 'AI-Powered Symptom Checker in Telugu - for Rural Andhra Pradesh',
+  heroDescription: 'Help understanding your health symptoms and getting proper medical guidance',
+  checkSymptoms: 'Check Symptoms',
+  healthcareFacilities: 'Healthcare Facilities',
+  privacy: 'Privacy Policy',
+  about: 'About Us',
+  selectLanguage: 'Select Language',
+  safetyNotice: 'This service is not a medical diagnosis. In emergencies, seek medical help immediately.',
+  internetUnavailable: 'Internet connection is unavailable. Some AI and facility features may not work until the connection returns.',
+  demoMode: 'Demo Mode',
+  demoActive: 'Demo Mode Active - Sample data is being used',
+
+  // Registration / Login
+  register: 'Register',
+  login: 'Login',
+  logout: 'Logout',
+  startNow: 'Get Started',
+  name: 'Name',
+  email: 'Email',
+  phone: 'Phone Number',
+  age: 'Age',
+  gender: 'Gender',
+  password: 'Password',
+  confirmPassword: 'Confirm Password',
+  language: 'Language',
+  male: 'Male',
+  female: 'Female',
+  other: 'Other',
+
+  // Navigation
+  dashboard: 'Dashboard',
+  chat: 'Chat',
+  history: 'History',
+  profile: 'Profile',
+
+  // Chat
+  healthAssistant: 'Health Assistant',
+  describeSymptoms: 'Describe your symptoms',
+  typeSymptoms: 'Type your symptoms...',
+  send: 'Send',
+  quickSymptoms: 'Quick Symptoms',
+  greeting: 'Hello! I am your health assistant.',
+  howCanIHelp: 'How can I help you today?',
+  pleaseDescribe: 'Please describe your symptoms or use the quick buttons below.',
+  failedResponse: 'Failed to get response. Please try again.',
+  typing: 'Typing...',
+  tryDemoScenarios: 'Try Demo Scenarios',
+  demoFeverHeadache: 'Fever & Headache',
+  demoCoughFever: 'Cough & Fever',
+  demoEmergency: 'Emergency Symptoms',
+  demoMild: 'Mild Symptoms',
+
+  // Assessment
+  assessment: 'Symptom Assessment',
+  urgencyLevel: 'Urgency Level',
+  recommendedAction: 'Recommended Action',
+  redFlags: 'Red Flags',
+  healthcareRecommendation: 'Healthcare Recommendation',
+  low: 'Low',
+  moderate: 'Moderate',
+  urgent: 'Urgent',
+  emergency: 'Emergency',
+  symptomSummary: 'Symptom Summary',
+  guidance: 'Guidance',
+  seeFacilities: 'View Facilities',
+  emergencyMessage: 'This may be an emergency. Please seek immediate medical attention.',
+  getEmergencyHelp: 'Get Emergency Help Now',
+
+  // Facilities
+  findFacilities: 'Find Healthcare Facilities',
+  facilityTypes: 'Facility Types',
+  allTypes: 'All Types',
+  subCentre: 'Sub-Centre',
+  phc: 'Primary Health Centre',
+  chc: 'Community Health Centre',
+  districtHospital: 'District Hospital',
+  otherFacility: 'Other Facility',
+  sampleData: 'Sample Data',
+  address: 'Address',
+  phone: 'Phone',
+  hours: 'Working Hours',
+  services: 'Services',
+  emergencyAvailable: 'Emergency Available',
+  noFacilitiesFound: 'No facilities found',
+  sampleDataNote: 'This is sample/demo data. For accurate verified data, please consult government sources.',
+
+  // Referral
+  referral: 'Referral',
+  referralRecommendation: 'Referral Recommendation',
+  monitorSymptoms: 'Monitor your symptoms. Consult medical advice if they continue.',
+  consultSoon: 'Please consult a healthcare professional soon.',
+  seekPromptly: 'Please seek medical attention promptly.',
+  seekEmergency: 'Please seek emergency medical care immediately.',
+
+  // Common
+  disclaimer: 'Disclaimer',
+  back: 'Back',
+  cancel: 'Cancel',
+  save: 'Save',
+  loading: 'Loading...',
+  error: 'Error',
+  success: 'Success',
+  continue: 'Continue',
+  retry: 'Retry',
+
+  // Privacy
+  privacyTitle: 'Privacy Policy',
+  privacyIntro: 'Your privacy is important to us. Here we explain what information we collect and why.',
+  whatWeCollect: 'What We Collect',
+  whyWeCollect: 'Why We Collect',
+  preliminaryGuidance: 'This tool provides preliminary guidance only. It does not replace a doctor.',
+  emergencyProfessionalCare: 'Emergency symptoms require professional medical care.',
+
+  // About
+  aboutTitle: 'About Aarogya Connect',
+  aboutDescription: 'Aarogya Connect is a Telugu-first AI health assistant designed for rural Andhra Pradesh.',
+  teamName: 'Aarogya Innovators',
+  problemStatement: 'Problem: Limited access to healthcare services in rural areas. Need for intelligent assistance in local language.',
+  ourSolution: 'Our Solution: AI-powered symptom checker in Telugu that provides guidance and healthcare facility referrals.'
+};

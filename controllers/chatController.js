@@ -39,17 +39,25 @@ const chatController = {
             let triageLevel = triageResult.triageLevel;
             let redFlags = triageResult.redFlags;
             let recommendation = "";
+            let nextQuestion = "";
+            let summary = "";
+            let guidance = "";
+            let isDemo = false;
 
             if (triageResult.isEmergency) {
                 reply = lang === "Telugu"
                     ? "ఇది అత్యవసర పరిస్థితి కావచ్చు. వెంటనే సమీపంలోని అత్యవసర వైద్య సేవలను సంప్రదించండి లేదా ఆసుపత్రికి వెళ్లండి. చాట్‌బాట్ సమాధానం కోసం వేచి ఉండకండి."
                     : "This may be an emergency. Please immediately contact emergency medical services or go to the nearest hospital. Do not wait for a chatbot response.";
                 recommendation = "emergency";
+                triageLevel = "EMERGENCY";
+                guidance = lang === "Telugu"
+                    ? "వెంటనే సమీప ఆసుపత్రికి వెళ్లండి లేదా 108 అంబులెన్స్‌కు కాల్ చేయండి."
+                    : "Go to the nearest hospital immediately or call 108 ambulance.";
 
                 await SymptomAssessment.create({
                     memberId: memberId,
                     chatSessionId: session._id,
-                    symptoms: [message],
+                    symptoms: triageService.detectModerateSymptoms(message),
                     duration: "",
                     severity: "",
                     age: req.member.age,
@@ -57,17 +65,58 @@ const chatController = {
                     language: lang,
                     triageLevel: "EMERGENCY",
                     redFlags: redFlags,
-                    recommendation: recommendation
+                    recommendation: recommendation,
+                    aiGenerated: false
                 });
             } else {
-                const aiResponse = await aiService.generateHealthResponse(message, lang, session.messages.map(m => ({
-                    role: m.sender === "user" ? "user" : "assistant",
-                    content: m.text
-                })));
+                // Use structured AI response (with demo fallback)
+                const aiResponse = await aiService.generateStructuredResponse(
+                    message,
+                    lang,
+                    session.messages.map(m => ({
+                        role: m.sender === "user" ? "user" : "assistant",
+                        content: m.text
+                    }))
+                );
 
-                if (aiResponse) {
-                    reply = aiResponse;
+                if (aiResponse && aiResponse.message) {
+                    reply = aiResponse.message;
+                    triageLevel = aiResponse.urgency || triageLevel;
+                    redFlags = aiResponse.redFlags || [];
+                    nextQuestion = aiResponse.nextQuestion || "";
+                    summary = aiResponse.summary || "";
+                    guidance = aiResponse.guidance || "";
+                    isDemo = aiResponse.isDemo || false;
+
+                    if (nextQuestion) {
+                        reply += "\n\n" + (lang === "Telugu" ? "ప్రశ్న: " : "Question: ") + nextQuestion;
+                    }
+
+                    reply += (lang === "Telugu"
+                        ? "\n\n(గమనిక: ఇది వైద్య నిర్ధారణ కాదు. అవసరమైతే వైద్యునిని సంప్రదించండి.)"
+                        : "\n\n(Note: This is NOT a medical diagnosis. Consult a doctor if needed.)");
+
+                    recommendation = triageLevel === "EMERGENCY" ? "emergency"
+                        : triageLevel === "URGENT" ? "phc_soon"
+                        : triageLevel === "MODERATE" ? "monitor_phc"
+                        : "home_monitor";
+
+                    await SymptomAssessment.create({
+                        memberId: memberId,
+                        chatSessionId: session._id,
+                        symptoms: triageService.detectModerateSymptoms(message),
+                        duration: "",
+                        severity: "",
+                        age: req.member.age,
+                        gender: req.member.gender,
+                        language: lang,
+                        triageLevel: triageLevel,
+                        redFlags: redFlags,
+                        recommendation: recommendation,
+                        aiGenerated: !isDemo
+                    });
                 } else {
+                    // Fallback to local symptom service
                     const assessment = symptomService.assessSymptoms(
                         message,
                         "",
@@ -78,6 +127,8 @@ const chatController = {
                     );
                     reply = assessment.text;
                     triageLevel = assessment.triageLevel;
+                    guidance = assessment.text;
+                    isDemo = true;
 
                     await SymptomAssessment.create({
                         memberId: memberId,
@@ -94,15 +145,6 @@ const chatController = {
                         aiGenerated: false
                     });
                 }
-
-                const followUpQuestions = symptomService.generateFollowUpQuestions(message, lang);
-                if (followUpQuestions.length > 0) {
-                    reply += (lang === "Telugu" ? "\n\nమరింత సమాచారం ఉంటే: " : "\n\nTo help me understand better: ");
-                    reply += followUpQuestions.map(q => q).join((lang === "Telugu" ? "\n" : "\n"));
-                }
-
-                reply += (lang === "Telugu" ? "\n\n(గమనిక: ఇది వైద్య నిర్ధారణ కాదు.)" : "\n\n(Note: This is NOT a medical diagnosis.)");
-                recommendation = triageLevel === "URGENT" ? "phc_soon" : triageLevel === "MODERATE" ? "monitor_phc" : "home_monitor";
             }
 
             session.messages.push({
@@ -128,6 +170,10 @@ const chatController = {
                 triageLevel: triageLevel,
                 redFlags: redFlags,
                 recommendation: recommendation,
+                nextQuestion: nextQuestion,
+                summary: summary,
+                guidance: guidance,
+                isDemo: isDemo,
                 sessionId: session._id
             });
         } catch (error) {

@@ -12,6 +12,7 @@ const memberRoutes = require("./routes/memberRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const symptomRoutes = require("./routes/symptomRoutes");
 const referralRoutes = require("./routes/referralRoutes");
+const facilityRoutes = require("./routes/facilityRoutes");
 
 const app = express();
 
@@ -69,6 +70,9 @@ app.use("/api/members", memberRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/symptoms", symptomRoutes);
 app.use("/api/referrals", referralRoutes);
+app.use("/api/facilities", facilityRoutes);
+
+console.log("Routes mounted: /api/auth, /api/members, /api/chat, /api/symptoms, /api/referrals, /api/facilities");
 
 app.get("/api/phcs", (req, res) => {
     const samplePHCs = [

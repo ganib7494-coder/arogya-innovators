@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authAPI } from '../services/api';
 import { useForm } from '../hooks';
+import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const { values, errors, touched, handleChange, handleBlur } = useForm(
     { email: '', password: '' },
@@ -23,9 +25,7 @@ const Login = () => {
       const response = await authAPI.login(values);
       const { token, member } = response.data;
       
-      localStorage.setItem('token', token);
-      localStorage.setItem('member', JSON.stringify(member));
-      
+      login(token, member);
       navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please try again.');

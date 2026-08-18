@@ -5,6 +5,7 @@ import { useForm } from '../hooks';
 
 const Register = () => {
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const navigate = useNavigate();
 
   const { values, errors, touched, handleChange, handleBlur, reset } = useForm(
@@ -30,29 +31,49 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log('=== REGISTER FORM SUBMITTED ===');
+    console.log('Form values:', values);
     setError('');
+    setSuccess('');
+
+    if (!values.name || !values.email || !values.phone || !values.age || !values.password) {
+      const msg = 'Please fill all required fields';
+      console.log(msg);
+      setError(msg);
+      return;
+    }
 
     if (values.password !== values.confirmPassword) {
-      setError('Passwords do not match');
+      const msg = 'Passwords do not match';
+      console.log(msg);
+      setError(msg);
       return;
     }
 
     try {
-      const response = await authAPI.register({
-        name: values.name,
-        email: values.email,
-        phone: values.phone,
+      console.log('Calling register API...');
+      const payload = {
+        name: values.name.trim(),
+        email: values.email.trim(),
+        phone: values.phone.trim(),
         age: parseInt(values.age),
         gender: values.gender,
         password: values.password,
         language: values.language
-      });
+      };
+      console.log('Payload:', payload);
       
-      const { member } = response.data;
-      navigate('/login', { state: { message: 'Registration successful! Please login.' } });
-      reset();
+      const response = await authAPI.register(payload);
+      console.log('Register response:', response.data);
+      setSuccess('Registration successful! Redirecting to login...');
+      setTimeout(() => {
+        navigate('/login', { state: { message: 'Registration successful! Please login.' } });
+        reset();
+      }, 1500);
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed. Please try again.');
+      console.error('Register error:', err);
+      const errorMsg = err.response?.data?.message || err.message || 'Registration failed. Please try again.';
+      setError(errorMsg);
     }
   };
 
@@ -66,6 +87,12 @@ const Register = () => {
         {error && (
           <div className="error" style={{ marginBottom: '16px', padding: '12px', background: '#fee2e2', borderRadius: '8px' }}>
             {error}
+          </div>
+        )}
+
+        {success && (
+          <div className="success" style={{ marginBottom: '16px', padding: '12px', background: '#d1fae5', borderRadius: '8px' }}>
+            {success}
           </div>
         )}
 

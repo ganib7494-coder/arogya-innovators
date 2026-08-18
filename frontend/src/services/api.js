@@ -73,4 +73,16 @@ export const phcAPI = {
   }
 };
 
+export const facilityAPI = {
+  getAll: (filters = {}) => {
+    const params = new URLSearchParams();
+    if (filters.district) params.append('district', filters.district);
+    if (filters.mandal) params.append('mandal', filters.mandal);
+    if (filters.type) params.append('type', filters.type);
+    const query = params.toString();
+    return api.get(`/facilities${query ? `?${query}` : ''}`);
+  },
+  getById: (id) => api.get(`/facilities/${id}`)
+};
+
 export default api;
