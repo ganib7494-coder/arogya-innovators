@@ -54,6 +54,23 @@ root/
 
 ## Getting Started
 
+## Deployment
+
+### Backend on Render
+
+1. Create a new **Blueprint** on Render and select this GitHub repository. Render will detect `render.yaml`.
+2. Enter the secret values for `MONGO_USERNAME`, `MONGO_PASSWORD`, `MONGO_CLUSTER`, `JWT_SECRET`, and `AI_API_KEY`.
+3. Keep the generated Render service URL, for example `https://arogya-innovators-api.onrender.com`.
+4. Verify `https://YOUR-RENDER-URL/api/health` reports `databaseStatus: "connected"`.
+
+### Frontend on Vercel
+
+1. Import this GitHub repository into Vercel.
+2. Set **Root Directory** to `frontend`.
+3. Use the default Vite settings: build command `npm run build`, output directory `dist`.
+4. Add the environment variable `VITE_API_URL` with the Render API URL plus `/api`, for example `https://YOUR-RENDER-URL/api`.
+5. Deploy. `frontend/vercel.json` keeps React Router routes working on refresh.
+
 ### Prerequisites
 
 - Node.js (v16+)
