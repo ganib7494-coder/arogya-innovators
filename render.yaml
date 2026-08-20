@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: arogya-innovators-api
+    name: arogya-innovators-api-ganib7494
     runtime: node
     plan: free
     buildCommand: npm install
