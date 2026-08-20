@@ -72,21 +72,6 @@ root/
 4. Add the environment variable `VITE_API_URL` with the Render API URL plus `/api`, for example `https://YOUR-RENDER-URL/api`.
 5. Deploy. `frontend/vercel.json` keeps React Router routes working on refresh.
 
-### Backend on Fly.io
-
-The backend can also run as a Fly.io app using the root `Dockerfile` and `fly.toml`.
-
-```powershell
-fly auth login
-fly launch --no-deploy
-fly secrets set MONGO_USERNAME="..." MONGO_PASSWORD="..." MONGO_CLUSTER="cluster0.ycgjurc.mongodb.net" MONGO_DATABASE="arogya_innovators" JWT_SECRET="..." AI_API_KEY="..." AI_API_URL="https://api.groq.com/openai/v1" AI_MODEL="openai/gpt-oss-120b"
-fly deploy
-fly status
-fly logs
-```
-
-The Fly app listens on port `8000` and binds to `0.0.0.0`. Set Vercel's `VITE_API_URL` to `https://YOUR-FLY-APP.fly.dev/api` after deployment. Never commit `.env`; use `fly secrets` for production credentials.
-
 ### Prerequisites
 
 - Node.js (v16+)
