@@ -58,10 +58,11 @@ root/
 
 ### Backend on Render
 
-1. Create a new **Blueprint** on Render and select this GitHub repository. Render will detect `render.yaml`.
-2. Enter the secret values for `MONGO_USERNAME`, `MONGO_PASSWORD`, `MONGO_CLUSTER`, `JWT_SECRET`, and `AI_API_KEY`.
-3. Keep the generated Render service URL, for example `https://arogya-innovators-api.onrender.com`.
-4. Verify `https://YOUR-RENDER-URL/api/health` reports `databaseStatus: "connected"`.
+1. Create a new **Web Service** on Render and select this GitHub repository.
+2. Set the runtime to Node, build command to `npm install`, and start command to `npm start`.
+3. Enter the secret values for `MONGO_USERNAME`, `MONGO_PASSWORD`, `MONGO_CLUSTER`, `JWT_SECRET`, and `AI_API_KEY`.
+4. Keep the generated Render service URL, for example `https://arogya-innovators-api.onrender.com`.
+5. Verify `https://YOUR-RENDER-URL/api/health` reports `databaseStatus: "connected"`.
 
 ### Frontend on Vercel
 
