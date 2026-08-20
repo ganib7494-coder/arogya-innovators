@@ -63,13 +63,6 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="card" style={{ textAlign: 'center', padding: '24px' }}>
-          <div style={{ fontSize: '32px', marginBottom: '8px' }}>📋</div>
-          <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#f59e0b' }}>0</div>
-          <div style={{ color: '#6b7280', fontSize: '14px' }}>
-            {lang === 'Telugu' ? 'రెఫరల్స్' : 'Referrals'}
-          </div>
-        </div>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>

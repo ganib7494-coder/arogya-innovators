@@ -135,16 +135,12 @@ All demo/sample data is clearly labeled.
 | GET | `/api/symptoms/history` | Get symptom history |
 | GET | `/api/facilities` | Get healthcare facilities |
 | GET | `/api/facilities/:id` | Get facility by ID |
-| POST | `/api/referrals` | Create referral |
-| GET | `/api/referrals` | Get user referrals |
-| PUT | `/api/referrals/:id/status` | Update referral status |
 
 ## Database Models
 
 - **Member**: User registration data (name, email, phone, age, gender, language)
 - **ChatSession**: Chat message history
 - **SymptomAssessment**: Symptom analysis results
-- **Referral**: Healthcare referral records
 - **Facility**: Healthcare facility information (sample data)
 
 ## Security Measures
@@ -177,7 +173,6 @@ All demo/sample data is clearly labeled.
 - [x] Red flag detection
 - [x] Emergency warnings
 - [x] Healthcare facility directory for West Godavari
-- [x] Referral recommendations
 - [x] Demo mode with sample scenarios
 - [x] Connection status handling
 - [x] Offline/poor-network messages

@@ -91,9 +91,6 @@ export default {
   noFacilitiesFound: 'No facilities found',
   sampleDataNote: 'This is sample/demo data. For accurate verified data, please consult government sources.',
 
-  // Referral
-  referral: 'Referral',
-  referralRecommendation: 'Referral Recommendation',
   monitorSymptoms: 'Monitor your symptoms. Consult medical advice if they continue.',
   consultSoon: 'Please consult a healthcare professional soon.',
   seekPromptly: 'Please seek medical attention promptly.',
@@ -123,5 +120,5 @@ export default {
   aboutDescription: 'Aarogya Connect is a Telugu-first AI health assistant designed for rural Andhra Pradesh.',
   teamName: 'Aarogya Innovators',
   problemStatement: 'Problem: Limited access to healthcare services in rural areas. Need for intelligent assistance in local language.',
-  ourSolution: 'Our Solution: AI-powered symptom checker in Telugu that provides guidance and healthcare facility referrals.'
+  ourSolution: 'Our Solution: AI-powered symptom checker in Telugu that provides guidance and nearby healthcare facility information.'
 };

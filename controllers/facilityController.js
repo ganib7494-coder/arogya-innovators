@@ -1,9 +1,53 @@
 const Facility = require("../models/Facility");
 
-// Sample/demo facility data for West Godavari district
-// NOTE: This is DEMO data for hackathon demonstration purposes.
-// Actual facility data should be sourced from official government records.
+const districtDirectory = [
+    ["Visakhapatnam", "Visakhapatnam", ["Visakhapatnam", "Gajuwaka", "Anandapuram"]],
+    ["NTR", "Vijayawada", ["Vijayawada", "Jaggaiahpeta", "Nandigama"]],
+    ["Guntur", "Guntur", ["Guntur", "Tenali", "Mangalagiri"]],
+    ["Tirupati", "Tirupati", ["Tirupati", "Srikalahasti", "Gudur", "Sullurpeta"]],
+    ["Kakinada", "Kakinada", ["Kakinada", "Peddapuram", "Tuni", "Samalkota"]],
+    ["East Godavari", "Rajamahendravaram", ["Rajamahendravaram", "Kovvur", "Nidadavole"]],
+    ["West Godavari", "Bhimavaram", ["Bhimavaram", "Tadepalligudem", "Tanuku", "Narasapuram"]],
+    ["Eluru", "Eluru", ["Eluru", "Jangareddigudem", "Nuzvid"]],
+    ["Krishna", "Machilipatnam", ["Machilipatnam", "Gudivada", "Pedana"]],
+    ["SPSR Nellore", "Nellore", ["Nellore", "Kavali", "Atmakur"]],
+    ["Kurnool", "Kurnool", ["Kurnool", "Adoni", "Yemmiganur"]],
+    ["Nandyal", "Nandyal", ["Nandyal", "Dhone", "Allagadda", "Atmakur"]],
+    ["YSR Kadapa", "Kadapa", ["Kadapa", "Proddatur", "Jammalamadugu", "Pulivendula"]],
+    ["Ananthapuramu", "Anantapur", ["Anantapur", "Guntakal", "Tadipatri", "Rayadurgam"]],
+    ["Sri Sathya Sai", "Puttaparthi", ["Puttaparthi", "Hindupur", "Dharmavaram", "Kadiri"]],
+    ["Chittoor", "Chittoor", ["Chittoor", "Palamaner", "Nagari", "Kuppam"]],
+    ["Annamayya", "Rayachoti", ["Rayachoti", "Madanapalle", "Rajampet"]],
+    ["Prakasam", "Ongole", ["Ongole", "Chirala", "Kandukur"]],
+    ["Palnadu", "Narasaraopet", ["Narasaraopet", "Piduguralla", "Chilakaluripet", "Sattenapalle"]],
+    ["Bapatla", "Bapatla", ["Bapatla", "Chirala", "Repalle"]],
+    ["Dr. B.R. Ambedkar Konaseema", "Amalapuram", ["Amalapuram", "Ramachandrapuram", "Ravulapalem"]],
+    ["Anakapalli", "Anakapalli", ["Anakapalli", "Yelamanchili", "Chodavaram"]],
+    ["Vizianagaram", "Vizianagaram", ["Vizianagaram", "Bobbili", "Salur"]],
+    ["Srikakulam", "Srikakulam", ["Srikakulam", "Palasa", "Amadalavalasa"]],
+    ["Parvathipuram Manyam", "Parvathipuram", ["Parvathipuram", "Palakonda"]],
+    ["Alluri Sitharama Raju", "Paderu", ["Paderu", "Rampachodavaram", "Araku Valley"]]
+];
+
+// Directory coverage is based on the supplied district/headquarters list.
+// Local facility phone numbers are only shown when verified from an official source.
+const directoryFacilities = districtDirectory.map(([district, headquarters, cities]) => ({
+    name: `${headquarters} District Hospital`,
+    facilityType: "DISTRICT_HOSPITAL",
+    district,
+    mandal: headquarters,
+    village: headquarters,
+    address: `${headquarters}, Andhra Pradesh`,
+    phone: "",
+    cities,
+    services: ["General Medicine", "Emergency", "Diagnostics"],
+    emergencyAvailable: true,
+    workingHours: "24/7",
+    isSampleData: true
+}));
+
 const sampleFacilities = [
+    ...directoryFacilities,
     {
         name: "West Godavari District Hospital (Sample)",
         facilityType: "DISTRICT_HOSPITAL",
@@ -188,7 +232,12 @@ const facilityController = {
                 success: true,
                 count: facilities.length,
                 data: facilities,
-                note: "Sample/demo facility data. Actual verified facility data should be sourced from official government records."
+                    note: "District directory data. Local phone numbers are shown only when verified from an official source.",
+                    emergencyContacts: [
+                        { number: "108", label: "Andhra Pradesh ambulance" },
+                        { number: "112", label: "India unified emergency" },
+                        { number: "104", label: "Health advice helpline" }
+                    ]
             });
         } catch (error) {
             console.error("Get facilities error:", error);

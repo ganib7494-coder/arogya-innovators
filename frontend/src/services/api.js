@@ -59,11 +59,6 @@ export const symptomAPI = {
   getHistory: (page = 1, limit = 10) => api.get(`/symptoms/history?page=${page}&limit=${limit}`)
 };
 
-export const referralAPI = {
-  create: (data) => api.post('/referrals', data),
-  getAll: () => api.get('/referrals')
-};
-
 export const phcAPI = {
   getAll: (filters = {}) => {
     const params = new URLSearchParams();

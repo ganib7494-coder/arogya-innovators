@@ -1,3 +1,42 @@
+const clinicalAliases = [
+    ["dyspnea", "difficulty breathing"],
+    ["tachypnea", "difficulty breathing"],
+    ["apnea", "not breathing"],
+    ["cyanosis", "blue lips"],
+    ["syncope", "unconsciousness"],
+    ["convulsion", "seizure"],
+    ["convulsions", "seizure"],
+    ["hemoptysis", "severe bleeding"],
+    ["hematemesis", "severe bleeding"],
+    ["melena", "severe bleeding"],
+    ["anaphylaxis", "severe allergic reaction"],
+    ["myocardial infarction", "heart attack"],
+    ["cerebrovascular accident", "stroke"],
+    ["unilateral weakness", "one side weakness"],
+    ["altered mental status", "unconsciousness"],
+    ["suicidal ideation", "suicide"],
+    ["pyrexia", "fever"],
+    ["cephalalgia", "headache"],
+    ["emesis", "vomiting"],
+    ["diarrhoea", "diarrhea"],
+    ["abdominal pain", "stomach pain"],
+    ["myalgia", "body pain"],
+    ["odynophagia", "sore throat"],
+    ["rhinorrhea", "runny nose"],
+    ["arthralgia", "joint pain"],
+    ["vertigo", "dizziness"],
+    ["asthenia", "weakness"],
+    ["anorexia", "loss of appetite"],
+    ["exanthem", "rash"]
+];
+
+function normalizeClinicalTerms(message) {
+    return clinicalAliases.reduce(
+        (normalized, [technicalTerm, commonTerm]) => normalized.replaceAll(technicalTerm, commonTerm),
+        message.toLowerCase()
+    );
+}
+
 const triageService = {
     emergencyKeywords: {
         telugu: [
@@ -125,7 +164,7 @@ const triageService = {
     },
 
     detectRedFlags(message) {
-        const lowerMessage = message.toLowerCase();
+        const lowerMessage = normalizeClinicalTerms(message);
         const redFlags = [];
 
         for (const keyword of this.emergencyKeywords.telugu) {
@@ -144,7 +183,7 @@ const triageService = {
     },
 
     detectModerateSymptoms(message) {
-        const lowerMessage = message.toLowerCase();
+        const lowerMessage = normalizeClinicalTerms(message);
         const symptoms = [];
 
         for (const keyword of this.moderateKeywords.telugu) {

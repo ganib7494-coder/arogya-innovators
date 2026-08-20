@@ -91,9 +91,6 @@ export default {
   noFacilitiesFound: 'కేంద్రాలు కనుగొనబడలేదు',
   sampleDataNote: 'ఇది నమూనా/డెమో డేటా. ఖచ్చితమైన ధృవీకరించబడిన డేటా కోసం ప్రభుత్వ మూలాలను సంప్రదించండి.',
 
-  // Referral
-  referral: 'రెఫరల్',
-  referralRecommendation: 'రెఫరల్ సిఫార్సు',
   monitorSymptoms: 'మీ లక్షణాలను గమనించండి. కొనసాగితే వైద్య సలహా పొందండి.',
   consultSoon: 'వెంటనే వైద్యుడిని సంప్రదించండి.',
   seekPromptly: 'వెంటనే వైద్య సహాయం పొందండి.',

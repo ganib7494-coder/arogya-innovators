@@ -51,8 +51,10 @@ const Facilities = () => {
     if (searchTerm) {
       const search = searchTerm.toLowerCase();
       return f.name.toLowerCase().includes(search) ||
+        f.district.toLowerCase().includes(search) ||
         f.mandal.toLowerCase().includes(search) ||
-        f.village.toLowerCase().includes(search);
+        f.village.toLowerCase().includes(search) ||
+        (f.cities || []).some(city => city.toLowerCase().includes(search));
     }
     return true;
   });
@@ -68,12 +70,19 @@ const Facilities = () => {
         {t('sampleDataNote')}
       </p>
 
+        <div className="emergency-contacts" style={{ marginBottom: '24px' }}>
+          <strong>{language === 'Telugu' ? 'అత్యవసర సహాయం' : 'Emergency help'}</strong>
+          <a href="tel:108"><span>108</span> {language === 'Telugu' ? 'అంబులెన్స్' : 'AP ambulance'}</a>
+          <a href="tel:112"><span>112</span> {language === 'Telugu' ? 'అత్యవసర సేవలు' : 'Unified emergency'}</a>
+          <a href="tel:104"><span>104</span> {language === 'Telugu' ? 'ఆరోగ్య సలహా' : 'Health advice'}</a>
+        </div>
+
       <div style={{ display: 'flex', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
         <input
           type="text"
           className="input"
           style={{ flex: 1, minWidth: '200px', marginBottom: 0 }}
-          placeholder={language === 'Telugu' ? 'పేరు లేదా మండలం ద్వారా వెతకండి...' : 'Search by name or mandal...'}
+          placeholder={language === 'Telugu' ? 'జిల్లా, నగరం లేదా మండలం ద్వారా వెతకండి...' : 'Search district, city or mandal...'}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
@@ -150,6 +159,11 @@ const Facilities = () => {
                 {facility.workingHours && (
                   <div style={{ marginBottom: '4px' }}>
                     <strong>{t('hours')}:</strong> {facility.workingHours}
+                  </div>
+                )}
+                {facility.cities && facility.cities.length > 0 && (
+                  <div style={{ marginBottom: '4px' }}>
+                    <strong>{language === 'Telugu' ? 'ప్రధాన నగరాలు:' : 'Key cities:'}</strong> {facility.cities.join(', ')}
                   </div>
                 )}
               </div>

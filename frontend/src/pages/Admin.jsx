@@ -6,8 +6,7 @@ const Admin = () => {
   const [stats, setStats] = useState({
     totalMembers: 0,
     totalAssessments: 0,
-    emergencyCases: 0,
-    totalReferrals: 0
+    emergencyCases: 0
   });
   const [recentAssessments, setRecentAssessments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -61,11 +60,6 @@ const Admin = () => {
           <div style={{ color: '#6b7280' }}>Emergency Cases</div>
         </div>
 
-        <div className="card" style={{ textAlign: 'center', padding: '24px' }}>
-          <div style={{ fontSize: '32px', marginBottom: '8px' }}>🏥</div>
-          <div style={{ fontSize: '28px', fontWeight: 'bold', color: '#f59e0b' }}>{stats.totalReferrals}</div>
-          <div style={{ color: '#6b7280' }}>PHC Referrals</div>
-        </div>
       </div>
 
       <div className="card">

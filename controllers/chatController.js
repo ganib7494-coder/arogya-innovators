@@ -22,7 +22,10 @@ const chatController = {
             let session = null;
 
             if (sessionId) {
-                session = await ChatSession.findById(sessionId);
+                session = await ChatSession.findOne({
+                    _id: sessionId,
+                    memberId
+                });
             }
 
             if (!session) {

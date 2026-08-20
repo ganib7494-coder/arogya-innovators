@@ -1,5 +1,6 @@
 require("dotenv").config();
 
+const dns = require("dns");
 const express = require("express");
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
@@ -7,11 +8,12 @@ const jwt = require("jsonwebtoken");
 const cors = require("cors");
 const helmet = require("helmet");
 
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
+
 const authRoutes = require("./routes/authRoutes");
 const memberRoutes = require("./routes/memberRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const symptomRoutes = require("./routes/symptomRoutes");
-const referralRoutes = require("./routes/referralRoutes");
 const facilityRoutes = require("./routes/facilityRoutes");
 
 const app = express();
@@ -22,15 +24,30 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 8000;
 
-const username = encodeURIComponent(process.env.MONGO_USERNAME);
-const password = encodeURIComponent(process.env.MONGO_PASSWORD);
+const username = process.env.MONGO_USERNAME;
+const password = process.env.MONGO_PASSWORD;
+const cluster = process.env.MONGO_CLUSTER;
+const database = process.env.MONGO_DATABASE;
+
+const missingVars = [];
+if (!username) missingVars.push("MONGO_USERNAME");
+if (!password) missingVars.push("MONGO_PASSWORD");
+if (!cluster) missingVars.push("MONGO_CLUSTER");
+if (!database) missingVars.push("MONGO_DATABASE");
+
+if (missingVars.length > 0) {
+    console.error("❌ Missing MongoDB environment variables:", missingVars.join(", "));
+}
+
+const encodedUsername = username ? encodeURIComponent(username) : "undefined";
+const encodedPassword = password ? encodeURIComponent(password) : "undefined";
 
 const MONGO_URI =
-    `mongodb+srv://${username}:${password}@${process.env.MONGO_CLUSTER}/${process.env.MONGO_DATABASE}?retryWrites=true&w=majority`;
+    `mongodb+srv://${encodedUsername}:${encodedPassword}@${cluster || "undefined"}/${database || "undefined"}?retryWrites=true&w=majority`;
 
 console.log("Connecting to MongoDB Atlas...");
-console.log("Cluster:", process.env.MONGO_CLUSTER);
-console.log("Database:", process.env.MONGO_DATABASE);
+console.log("Cluster:", cluster || "not set");
+console.log("Database:", database || "not set");
 
 mongoose
     .connect(MONGO_URI, {
@@ -43,7 +60,9 @@ mongoose
     })
     .catch((error) => {
         console.error("❌ MongoDB connection failed:");
-        console.error(error.message);
+        console.error("Error name:", error.name);
+        console.error("Error message:", error.message);
+        console.error("Error code:", error.code);
     });
 
 app.get("/", (req, res) => {
@@ -55,13 +74,16 @@ app.get("/", (req, res) => {
 });
 
 app.get("/api/health", (req, res) => {
+    const dbStatus = mongoose.connection.readyState === 1
+        ? "connected"
+        : mongoose.connection.readyState === 2
+            ? "connecting"
+            : "disconnected";
+
     res.json({
         server: "running",
-        database: mongoose.connection.name || "not connected",
-        databaseStatus:
-            mongoose.connection.readyState === 1
-                ? "connected"
-                : "disconnected"
+        database: process.env.MONGO_DATABASE || "not configured",
+        databaseStatus: dbStatus
     });
 });
 
@@ -69,10 +91,9 @@ app.use("/api/auth", authRoutes);
 app.use("/api/members", memberRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/symptoms", symptomRoutes);
-app.use("/api/referrals", referralRoutes);
 app.use("/api/facilities", facilityRoutes);
 
-console.log("Routes mounted: /api/auth, /api/members, /api/chat, /api/symptoms, /api/referrals, /api/facilities");
+console.log("Routes mounted: /api/auth, /api/members, /api/chat, /api/symptoms, /api/facilities");
 
 app.get("/api/phcs", (req, res) => {
     const samplePHCs = [
@@ -118,12 +139,10 @@ app.get("/api/admin/stats", async (req, res) => {
     try {
         const Member = require("./models/Member");
         const SymptomAssessment = require("./models/SymptomAssessment");
-        const Referral = require("./models/Referral");
 
         const totalMembers = await Member.countDocuments();
         const totalAssessments = await SymptomAssessment.countDocuments();
         const emergencyCases = await SymptomAssessment.countDocuments({ triageLevel: "EMERGENCY" });
-        const totalReferrals = await Referral.countDocuments();
 
         const recentAssessments = await SymptomAssessment.find()
             .sort({ createdAt: -1 })
@@ -135,8 +154,7 @@ app.get("/api/admin/stats", async (req, res) => {
             stats: {
                 totalMembers,
                 totalAssessments,
-                emergencyCases,
-                totalReferrals
+                emergencyCases
             },
             recentAssessments
         });

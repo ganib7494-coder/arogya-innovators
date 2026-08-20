@@ -23,6 +23,15 @@ const authController = {
                 });
             }
 
+            const existingPhone = await Member.findOne({ phone });
+
+            if (existingPhone) {
+                return res.status(409).json({
+                    success: false,
+                    message: "A member with this phone number already exists"
+                });
+            }
+
             const hashedPassword = await bcrypt.hash(password, 10);
 
             const member = await Member.create({

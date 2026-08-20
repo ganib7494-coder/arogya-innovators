@@ -35,6 +35,7 @@ const Chat = () => {
   const [sessionId, setSessionId] = useState(null);
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [lastAssessment, setLastAssessment] = useState(null);
+  const [creatingSession, setCreatingSession] = useState(false);
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
@@ -56,6 +57,23 @@ const Chat = () => {
     };
     createSession();
   }, []);
+
+  const startNewSession = async () => {
+    if (creatingSession) return;
+
+    setCreatingSession(true);
+    try {
+      const response = await chatAPI.createSession();
+      setSessionId(response.data.sessionId);
+      setMessages([]);
+      setLastAssessment(null);
+      setIsDemoMode(false);
+    } catch (error) {
+      console.error('Failed to create new session:', error);
+    } finally {
+      setCreatingSession(false);
+    }
+  };
 
   const sendMessage = async (text) => {
     if (!text.trim() || loading) return;
@@ -79,6 +97,10 @@ const Chat = () => {
       });
 
       const data = response.data;
+
+      if (data.sessionId) {
+        setSessionId(data.sessionId);
+      }
 
       const assistantMessage = {
         sender: 'assistant',
@@ -156,13 +178,15 @@ const Chat = () => {
       )}
 
       <div className="chat-container">
-        <div style={{ padding: '16px', borderBottom: '1px solid #e5e7eb', background: 'white' }}>
-          <h3 style={{ margin: 0, color: '#1f2937' }}>
-            🩺 {t('healthAssistant')}
-          </h3>
-          <p style={{ margin: '4px 0 0', fontSize: '14px', color: '#6b7280' }}>
-            {t('describeSymptoms')}
-          </p>
+        <div className="chat-topbar">
+          <div>
+            <div className="chat-kicker">AAROGYA CONNECT · {language === 'Telugu' ? 'సురక్షిత చాట్' : 'PRIVATE SESSION'}</div>
+            <h3>🩺 {t('healthAssistant')}</h3>
+            <p>{t('describeSymptoms')}</p>
+          </div>
+          <button className="new-session-btn" onClick={startNewSession} disabled={creatingSession || loading}>
+            {creatingSession ? '...' : '＋'} {language === 'Telugu' ? 'కొత్త సెషన్' : 'New session'}
+          </button>
         </div>
 
         <div className="chat-messages">

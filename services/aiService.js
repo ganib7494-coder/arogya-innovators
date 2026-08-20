@@ -10,7 +10,6 @@ const demoResponses = {
             redFlags: [],
             summary: "జ్వరం మరియు తలనొప్పి",
             guidance: "దయచేసి విశ్రాంతి తీసుకోండి, నీరు ఎక్కువగా త్రాగండి. లక్షణాలు 2-3 రోజులలో మెరుగుపడకపోతే సమీప PHC లోకి వెళ్లండి.",
-            referralRecommended: true
         },
         coughFever: {
             message: "మీరు దగ్గు మరియు జ్వరం గురించి చెప్పారు. ఇది శ్వాసకోశ సంక్రమణ కావచ్చు.",
@@ -19,7 +18,6 @@ const demoResponses = {
             redFlags: [],
             summary: "దగ్గు మరియు జ్వరం",
             guidance: "దయచేసి విశ్రాంతి తీసుకోండి, వెచ్చని ద్రవాలు త్రాగండి. శ్వాస ఇబ్బంది ఉంటే వెంటనే వైద్య సహాయం పొందండి.",
-            referralRecommended: true
         },
         emergency: {
             message: "మీరు చెప్పిన లక్షణాలు అత్యవసర పరిస్థితిని సూచిస్తున్నాయి. వెంటనే అత్యవసర వైద్య సేవలను సంప్రదించండి.",
@@ -28,7 +26,6 @@ const demoResponses = {
             redFlags: ["తీవ్రమైన లక్షణాలు"],
             summary: "అత్యవసర పరిస్థితి",
             guidance: "వెంటనే సమీప ఆసుపత్రికి వెళ్లండి లేదా 108 అంబులెన్స్‌కు కాల్ చేయండి. చాట్‌బాట్ సమాధానం కోసం వేచి ఉండకండి.",
-            referralRecommended: true
         },
         lowRisk: {
             message: "మీ లక్షణాలు తేలికపాటివిగా కనిపిస్తున్నాయి. మీ పరిస్థితిని గమనించండి.",
@@ -37,7 +34,6 @@ const demoResponses = {
             redFlags: [],
             summary: "తేలికపాటి లక్షణాలు",
             guidance: "విశ్రాంతి తీసుకోండి, నీరు త్రాగండి. లక్షణాలు కొనసాగితే సమీప PHC లోకి వెళ్లండి.",
-            referralRecommended: false
         },
         default: {
             message: "మీ లక్షణాల గురించి మరింత సమాచారం అవసరం. దయచేసి క్రింది ప్రశ్నకు సమాధానం ఇవ్వండి.",
@@ -46,7 +42,6 @@ const demoResponses = {
             redFlags: [],
             summary: "లక్షణాల విశ్లేషణ",
             guidance: "మీ లక్షణాలను గమనించండి. అవసరమైతే వైద్య సలహా పొందండి.",
-            referralRecommended: false
         }
     },
     english: {
@@ -57,7 +52,6 @@ const demoResponses = {
             redFlags: [],
             summary: "Fever and headache",
             guidance: "Please rest and drink plenty of fluids. If symptoms don't improve in 2-3 days, visit your nearest PHC.",
-            referralRecommended: true
         },
         coughFever: {
             message: "You mentioned cough and fever. This could be a respiratory infection.",
@@ -66,7 +60,6 @@ const demoResponses = {
             redFlags: [],
             summary: "Cough and fever",
             guidance: "Please rest and drink warm fluids. If you have breathing difficulty, seek medical help immediately.",
-            referralRecommended: true
         },
         emergency: {
             message: "Your symptoms suggest a possible emergency. Please seek emergency medical care immediately.",
@@ -74,8 +67,7 @@ const demoResponses = {
             urgency: "EMERGENCY",
             redFlags: ["Severe symptoms"],
             summary: "Emergency situation",
-            guidance: "Go to the nearest hospital immediately or call 108 ambulance. Do not wait for a chatbot response.",
-            referralRecommended: true
+            guidance: "Go to the nearest hospital immediately or call 108 ambulance. Do not wait for a chatbot response."
         },
         lowRisk: {
             message: "Your symptoms appear mild. Please monitor your condition.",
@@ -84,7 +76,6 @@ const demoResponses = {
             redFlags: [],
             summary: "Mild symptoms",
             guidance: "Rest and stay hydrated. If symptoms persist, visit your nearest PHC.",
-            referralRecommended: false
         },
         default: {
             message: "I need more information about your symptoms. Please answer the following question.",
@@ -93,7 +84,6 @@ const demoResponses = {
             redFlags: [],
             summary: "Symptom analysis",
             guidance: "Monitor your symptoms. Seek medical advice if needed.",
-            referralRecommended: false
         }
     }
 };
@@ -147,6 +137,9 @@ const aiService = {
         const apiKey = process.env.AI_API_KEY;
         const apiUrl = process.env.AI_API_URL;
         const model = process.env.AI_MODEL;
+        const endpoint = apiUrl && apiUrl.endsWith("/chat/completions")
+            ? apiUrl
+            : `${apiUrl ? apiUrl.replace(/\/$/, "") : ""}/chat/completions`;
 
         // If no API key configured, use demo mode
         if (!apiKey || !apiUrl) {
@@ -163,8 +156,9 @@ const aiService = {
                    3. ఎప్పుడూ "మీరు ఖచ్చితంగా X రోగం కలిగి ఉన్నారు" అని చెప్పకండి.
                    4. సాధారణ ఆరోగ్య మార్గదర్శకాలను ఇవ్వండి.
                    5. అవసరమైతే సమీప PHC లోకి వెళ్ళడానికి సూచించండి.
-                   6. సరళమైన తెలుగులో సమాధానం ఇవ్వండి.
-                   7. JSON ఫార్మాట్‌లో మాత్రమే సమాధానం ఇవ్వండి.
+                   6. వినియోగదారు వైద్య పదాన్ని ఉపయోగిస్తే, దాని అర్థాన్ని సరళమైన తెలుగులో వివరించి, అవసరమైతే ఒక స్పష్టీకరణ ప్రశ్న అడగండి.
+                   7. సరళమైన తెలుగులో సమాధానం ఇవ్వండి.
+                   8. JSON ఫార్మాట్‌లో మాత్రమే సమాధానం ఇవ్వండి. Return valid json only.
                    
                    JSON ఫార్మాట్:
                    {
@@ -173,8 +167,7 @@ const aiService = {
                      "urgency": "LOW | MODERATE | URGENT | EMERGENCY",
                      "redFlags": ["అత్యవసర సూచనలు"],
                      "summary": "లక్షణాల సారాంశం",
-                     "guidance": "మార్గదర్శకం",
-                     "referralRecommended": true/false
+                     "guidance": "మార్గదర్శకం"
                    }`
                 : `You are a healthcare assistant. You must not provide medical diagnoses or prescribe medicines.
                    Your tasks:
@@ -183,8 +176,9 @@ const aiService = {
                    3. Never say "you definitely have X disease".
                    4. Provide general health guidance.
                    5. Recommend PHC care if appropriate.
-                   6. Respond in simple English.
-                   7. Respond ONLY in JSON format.
+                   6. When a user uses a clinical term, explain it in plain English and ask one clarifying question when needed.
+                   7. Respond in simple English.
+                   8. Respond ONLY in JSON format. Return valid json only.
                    
                    JSON format:
                    {
@@ -193,11 +187,10 @@ const aiService = {
                      "urgency": "LOW | MODERATE | URGENT | EMERGENCY",
                      "redFlags": ["red flags"],
                      "summary": "Symptom summary",
-                     "guidance": "Guidance",
-                     "referralRecommended": true/false
+                     "guidance": "Guidance"
                    }`;
 
-            const response = await fetch(apiUrl, {
+            const response = await fetch(endpoint, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -210,7 +203,7 @@ const aiService = {
                         ...(context || []),
                         { role: "user", content: message }
                     ],
-                    max_tokens: 500,
+                    max_tokens: 1000,
                     temperature: 0.7,
                     response_format: { type: "json_object" }
                 }),
@@ -218,7 +211,8 @@ const aiService = {
             });
 
             if (!response.ok) {
-                console.error("AI API returned error:", response.status);
+                const errorBody = await response.text();
+                console.error("AI API returned error:", response.status, errorBody.slice(0, 500));
                 return detectDemoScenario(message, language);
             }
 
@@ -269,9 +263,6 @@ const aiService = {
             redFlags: Array.isArray(response.redFlags) ? response.redFlags : [],
             summary: typeof response.summary === "string" ? response.summary : defaults.summary,
             guidance: typeof response.guidance === "string" ? response.guidance : defaults.guidance,
-            referralRecommended: typeof response.referralRecommended === "boolean"
-                ? response.referralRecommended
-                : false,
             isDemo: false
         };
 
@@ -286,7 +277,6 @@ const aiService = {
             validated.guidance = language === "Telugu"
                 ? "వెంటనే సమీప ఆసుపత్రికి వెళ్లండి లేదా 108 అంబులెన్స్‌కు కాల్ చేయండి."
                 : "Go to the nearest hospital immediately or call 108 ambulance.";
-            validated.referralRecommended = true;
         }
 
         return validated;
